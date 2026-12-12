@@ -1,4 +1,4 @@
-name: Build Kernel
+name: Build Kernel for Redmi2
 on: workflow_dispatch
 
 jobs:
@@ -9,7 +9,7 @@ jobs:
         uses: dabao1955/kernel_build_action@main
         with:
           kernel-url: https://github.com/LineageOS/android_kernel_wingtech_msm8916
-          kernel-branch: lineage-16
+          kernel-branch: lineage-16.0
           config: lineageos_wt88047_defconfig
           arch: arm64
           android-version: 9
