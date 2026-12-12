@@ -13,6 +13,8 @@ jobs:
           config: lineageos_wt88047_defconfig
           arch: arm64
           android-version: 9
-          aosp-gcc: true
+          aosp-gcc: false
           release: true
+          other-gcc32-url: https://github.com/IDN-Labs/arm-linux-androideabi-4.9.git
+          other-gcc64-url: https://github.com/KudProject/aarch64-linux-android-4.9.git
           access-token: ${{ secrets.GITHUB_TOKEN }}
