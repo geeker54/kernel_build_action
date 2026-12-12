@@ -17,4 +17,6 @@ jobs:
           release: true
           other-gcc32-url: https://github.com/IDN-Labs/arm-linux-androideabi-4.9.git
           other-gcc64-url: https://github.com/KudProject/aarch64-linux-android-4.9.git
+          other-gcc64-branch: master
           access-token: ${{ secrets.GITHUB_TOKEN }}
+          
