@@ -1,23 +1,32 @@
 name: Build Kernel for Redmi2
 on: workflow_dispatch
 
+permissions:
+  contents: write
+
 jobs:
   build-kernel:
     runs-on: ubuntu-22.04
     steps:
+      - name: Checkout kernel source
+        uses: actions/checkout@v4
+        with:
+          repository: LineageOS/android_kernel_wingtech_msm8916
+          ref: lineage-16.0
+          path: kernel/source
+          fetch-depth: 1
+
       - name: Build
         uses: dabao1955/kernel_build_action@main
         with:
-          kernel-url: https://github.com/LineageOS/android_kernel_wingtech_msm8916
-          kernel-branch: lineage-16.0
+          kernel-url: ./kernel/source/
           config: lineageos_wt88047_defconfig
           arch: arm
           android-version: 9
           aosp-gcc: false
+          anykernel3: false
           release: true
           other-gcc32-url: https://github.com/IDN-Labs/arm-linux-androideabi-4.9.git
           other-gcc32-branch: 4.9.x
-          other-gcc64-url: https://github.com/KudProject/aarch64-linux-android-4.9.git
-          other-gcc64-branch: master
+          extra-make-args: '["CC=arm-linux-androideabi-gcc", "CROSS_COMPILE=arm-linux-androideabi-", "zImage"]'
           access-token: ${{ secrets.GITHUB_TOKEN }}
-          
