@@ -11,7 +11,7 @@ jobs:
           kernel-url: https://github.com/LineageOS/android_kernel_wingtech_msm8916
           kernel-branch: lineage-16.0
           config: lineageos_wt88047_defconfig
-          arch: arm64
+          arch: arm
           android-version: 9
           aosp-gcc: false
           release: true
